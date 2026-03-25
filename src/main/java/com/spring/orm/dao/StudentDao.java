@@ -1,0 +1,24 @@
+package com.spring.orm.dao;
+
+import javax.transaction.Transactional;
+
+import org.springframework.orm.hibernate5.HibernateTemplate;
+
+import com.spring.orm.entities.Student;
+
+public class StudentDao {
+	private HibernateTemplate hibernatetemplate;
+	@Transactional
+	public int insert(Student student) {
+		int i = (int)this.hibernatetemplate.save(student);
+		return i;
+	}
+	public HibernateTemplate getHibernatetemplate() {
+		return hibernatetemplate;
+	}
+	public void setHibernatetemplate(HibernateTemplate hibernatetemplate) {
+		this.hibernatetemplate = hibernatetemplate;
+	}
+
+	
+}
